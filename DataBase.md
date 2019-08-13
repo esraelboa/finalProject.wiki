@@ -1,4 +1,5 @@
-* Tables
- * user table
+* # Tables
+ * ## User table:
+  * ### User attributes:
  * table 
 * Database schema
