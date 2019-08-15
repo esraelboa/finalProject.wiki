@@ -1,0 +1,60 @@
+Address Generator Project <br>
+............
+*Sign UP:
+REQUEST :
+ request type:POST
+ request URL: http://localhost:8080/finalProject/SignUpServlet
+Parameters:
+ firstName (String) length 3 -25
+ lastName (String) length 3 -25
+ email (Sting) unique length 100
+ phoneNumber (intger) unique, length 10
+ password (String) length at least 5 
+RESPONSE:
+ type : JsonObject 
+ in success :
+    KEY:1
+    MESSAGE: success.
+ in fail:
+    KEY:0
+    MESSAGE: error try again .
+    KEY:errorCode
+    MESSAGE: ERROR . Get massage.
+
+* LogIn:
+REQUEST :
+ request type:POST
+ request URL: http://localhost:8080/finalProject/LogInServlet
+Parameters:
+ email (Sting) unique
+ password (String)
+RESPONSE:
+ type : JsonObject 
+ in success :
+    KEY:1
+    MESSAGE: success.
+ in fail:
+    KEY:0
+    MESSAGE: error try again .
+    KEY:errorCode
+    MESSAGE: ERROR . Get massage.
+
+* Add address :
+REQUEST :
+ Request type:POST
+ request URL: http://localhost:8080/finalProject/AddAddressServlet
+Parameters:
+ lat (double) 
+ lng (double) 
+ realtyNumber(integer):unique 
+ UserId (integer): from  User Object in session  
+RESPONSE:
+ type : JsonObject 
+ in success :
+    KEY:1
+    MESSAGE: success.
+ in fail:
+    KEY:0
+    MESSAGE: error try again .
+    KEY:errorCode 
+    MESSAGE: ERROR . Get massage.
