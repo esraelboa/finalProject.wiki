@@ -47,7 +47,7 @@ Parameters:
  lat (double) 
  lng (double) 
  realtyNumber(integer):unique 
- UserId (integer): from  User Object in session  
+ userId (integer): from  User Object in session  
 RESPONSE:
  type : JsonObject 
  in success :
