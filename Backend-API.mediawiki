@@ -11,7 +11,7 @@ Parameters:
  phoneNumber (intger) unique, length 10
  password (String) length at least 5 
 RESPONSE:
- type : JsonObject 
+ type : Json 
  in success :
     KEY:1
     MESSAGE: success.
@@ -29,7 +29,7 @@ Parameters:
  email (Sting) unique
  password (String)
 RESPONSE:
- type : JsonObject 
+ type : Json 
  in success :
     KEY:1
     MESSAGE: success.
@@ -49,7 +49,7 @@ Parameters:
  realtyNumber(integer):unique 
  userId (integer): from  User Object in session  
 RESPONSE:
- type : JsonObject 
+ type : Json 
  in success :
     KEY:1
     MESSAGE: success.
