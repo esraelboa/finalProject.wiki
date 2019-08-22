@@ -1,0 +1,42 @@
+
+Database schema:
+
+CREATE DATABASE AND ADD EXTENSION
+
+  CREATE DATABASE finalproject;
+  CREATE EXTENSION postgis;
+  CREATE EXTENSION postgis_topology;
+
+  CREATE TABLE user( 
+    id serial not null primary key
+    ,email character varying(50) UNIQUE
+    ,password character varying(25)
+    ,firstname character varying(25) 
+    ,lastname character varying(25) 
+    ,phonenumber character varying(10) UNIQUE
+    );
+  CREATE TABLE realty(
+    id SERIAL NOT NULL PRIMARY KEY
+   ,realtynumber int NOT NULL
+   ,position geometry(Point) NOT NULL
+   ,userid int NOT NULL REFERENCES user(id)
+    );
+  CREATE TABLE category(
+   catid SERIAL NOT NULL PRIMARY KEY
+  ,name varchar NOT NULL
+   );
+INSERT QUERY FOR CATEGORY TABLE 
+ INSERT INTO CATEGORY(NAME) VALUES ('غذائية');
+ INSERT INTO CATEGORY(NAME) VALUES ('ملابس');
+ INSERT INTO CATEGORY(NAME) VALUES ('مواد كهرومنزلية');
+ INSERT INTO CATEGORY(NAME) VALUES ('مطاعم');
+ INSERT INTO CATEGORY(NAME) VALUES ('مقاهي');
+ INSERT INTO CATEGORY(NAME) VALUES ('مواد تجميل');
+ INSERT INTO CATEGORY(NAME) VALUES ('احذية');
+ INSERT INTO CATEGORY(NAME) VALUES ('اكسسوارات');
+ INSERT INTO CATEGORY(NAME) VALUES ('معدات رياضية');
+
+IMPORT geo-fences.csv FILE :
+
+ 1: CREATE TABLE GEO-FENCES
+ 2: IMPORT DATA INTO IT 
