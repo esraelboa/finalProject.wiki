@@ -47,7 +47,7 @@ Parameters:
  lat (double) 
  lng (double) 
  realtyNumber(integer):unique 
- userId (integer): from  User Object in session
+ ownerId (integer): from  User Object in session
  esidentemail(String):if not exits it will be null   
 RESPONSE:
  type : Json 
