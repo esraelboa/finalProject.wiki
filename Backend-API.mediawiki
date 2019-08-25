@@ -44,8 +44,8 @@ REQUEST :
  Request type:POST
  request URL: http://localhost:8080/finalProject/AddAddressServlet
 Parameters:
- lat (double) 
- lng (double) 
+ lat (double) y 
+ lng (double) x 
  realtyNumber(integer):unique 
  ownerId (integer): from  User Object in session
  esidentemail(String):if not exits it will be null   
