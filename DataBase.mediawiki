@@ -18,7 +18,7 @@ CREATE DATABASE AND ADD EXTENSION
   CREATE TABLE realty(
     id SERIAL NOT NULL PRIMARY KEY
    ,realtynumber int NOT NULL
-   ,position geometry(Point) NOT NULL
+   ,position geometry(Point,4326) NOT NULL
    ,userid int NOT NULL REFERENCES user(id)
     );
   CREATE TABLE category(
