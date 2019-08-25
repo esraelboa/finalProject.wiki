@@ -57,5 +57,5 @@ RESPONSE:
  in fail:
     KEY:0
     MESSAGE: error try again .
-    KEY:errorCode 
-    MESSAGE: ERROR . Get massage.
+    KEY:-1
+    MESSAGE: invalided session.
