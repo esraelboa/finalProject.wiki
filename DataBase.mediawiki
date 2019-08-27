@@ -32,16 +32,19 @@ CREATE DATABASE AND ADD EXTENSION
    catid SERIAL NOT NULL PRIMARY KEY
   ,name varchar NOT NULL
    );
+
 INSERT QUERY FOR CATEGORY TABLE 
- INSERT INTO CATEGORY(NAME) VALUES ('غذائية');
- INSERT INTO CATEGORY(NAME) VALUES ('ملابس');
- INSERT INTO CATEGORY(NAME) VALUES ('مواد كهرومنزلية');
- INSERT INTO CATEGORY(NAME) VALUES ('مطاعم');
- INSERT INTO CATEGORY(NAME) VALUES ('مقاهي');
- INSERT INTO CATEGORY(NAME) VALUES ('مواد تجميل');
- INSERT INTO CATEGORY(NAME) VALUES ('احذية');
- INSERT INTO CATEGORY(NAME) VALUES ('اكسسوارات');
- INSERT INTO CATEGORY(NAME) VALUES ('معدات رياضية');
+
+ INSERT INTO CATEGORY(NAME) VALUES 
+                                 ('غذائية')
+                                ,('ملابس')
+                                ,('مواد كهرومنزلية')
+                                ,('مطاعم')
+                                ,('مقاهي')
+                                ,('مواد تجميل')
+                                ,('احذية')
+                                ,('اكسسوارات')
+                                ,('معدات رياضية');
 
 IMPORT geo-fences.csv FILE :
 
