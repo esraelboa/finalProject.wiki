@@ -15,12 +15,18 @@ CREATE DATABASE AND ADD EXTENSION
     ,lastname character varying(25) 
     ,phonenumber character varying(10) UNIQUE
     );
+   CREATE TABLE address(
+   id SERIAL NOT NULL PRIMARY KEY
+   ,address  varchar  NOT NULL
+   ,description varchar  NULL
+   );
   CREATE TABLE realty(
    id SERIAL NOT NULL PRIMARY KEY
   ,realtynumber int NOT NULL
   ,position geometry(Point,4326) NOT NULL
   ,ownerid int NOT NULL REFERENCES user(id)
-  , residentemail character varying(50)  NULL
+  ,residentemail character varying(50)  NULL
+  ,addressId  int NOT NULL REFERENCES address(id)
   );
   CREATE TABLE category(
    catid SERIAL NOT NULL PRIMARY KEY
