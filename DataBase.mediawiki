@@ -22,7 +22,7 @@ CREATE DATABASE AND ADD EXTENSION
    );
   CREATE TABLE realty(
    id SERIAL NOT NULL PRIMARY KEY
-  ,realtynumber int NOT NULL
+  ,realtynumber int NOT NULL UNIQUE 
   ,position geometry(Point,4326) NOT NULL
   ,ownerid int NOT NULL REFERENCES user(id)
   ,residentemail character varying(50)  NULL
