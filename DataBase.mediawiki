@@ -26,6 +26,9 @@ CREATE DATABASE AND ADD EXTENSION
   ,position geometry(Point,4326) NOT NULL
   ,ownerid int NOT NULL REFERENCES user(id)
   ,residentemail character varying(50)  NULL
+  );
+  CREATE TABLE realtyaddress(
+   realtyid int NOT NULL REFERENCES realty(id)
   ,addressId  int NOT NULL REFERENCES address(id)
   );
   CREATE TABLE category(
