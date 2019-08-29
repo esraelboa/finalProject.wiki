@@ -22,6 +22,8 @@ RESPONSE:
 
 methods in Add Address function:
 
+methods in RealtyDAO class:
+
 this method to check realtyNumber is unique or there's another realty number with same value, return false if there's realty number with same value   
    public static Boolean checkRealtyNumber(Realty realty) throws Exception {
         Connection c = PostgreSql.getConnection();
