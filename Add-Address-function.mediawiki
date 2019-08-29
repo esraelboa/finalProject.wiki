@@ -51,3 +51,31 @@ this method checks if position Within the cities that we have return false if po
         ResultSet rs = pstmt.executeQuery();
         return rs.next();
     }
+realty insert query with JDBC, returns realty id witch inserted recently 
+    public static int insertRealty(Realty realty) throws Exception {
+        int id = 0;
+        if (checkRealtyNumber(realty) && checkRealtycoor(realty.getPosition())) {
+            if (checkUserRealtyCount(realty)) {
+                Connection c = PostgreSql.getConnection();
+                String sql = "INSERT INTO realty(realtynumber,position,ownerid,residentemail) values(?,ST_SetSRID(ST_POINT(?,?),4326),?,?);";
+                PreparedStatement pstmt = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+                pstmt.setInt(1, realty.getRealtyNumber());
+                Marker marker = realty.getPosition();
+                pstmt.setDouble(2, marker.getLng());//x
+                pstmt.setDouble(3, marker.getLat());//y
+                pstmt.setInt(4, realty.getOwnerid());
+                pstmt.setString(5,realty.getResidentemail());
+                if (pstmt.executeUpdate() > 0) {
+                    ResultSet rs = pstmt.getGeneratedKeys();
+                    rs.next();
+                    id = rs.getInt(1);
+                    rs.close();
+                }
+                pstmt.close();
+                c.close();
+            }else{
+                System.out.println("count is bigger than 5");
+            }
+        }
+        return id;
+    }
