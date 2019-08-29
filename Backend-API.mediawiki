@@ -48,7 +48,8 @@ Parameters:
  lng (double) x 
  realtyNumber(integer):unique 
  ownerId (integer): from  User Object in session
- esidentemail(String):if not exits it will be null   
+ residentemail(String):if not exits it will be null
+ description(String)   
 RESPONSE:
  type : Json 
  in success :
