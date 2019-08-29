@@ -1,0 +1,53 @@
+* Add address : 
+REQUEST :
+ Request type:POST
+ request URL: http://localhost:8080/finalProject/AddAddressServlet
+Parameters:
+ lat (double) y 
+ lng (double) x 
+ realtyNumber(integer):unique 
+ ownerId (integer): from  User Object in session
+ residentemail(String):if not exits it will be null
+ description(String)   
+RESPONSE:
+ type : Json 
+ in success :
+    KEY:1
+    MESSAGE: success.
+ in fail:
+    KEY:0
+    MESSAGE: error try again .
+    KEY:-1
+    MESSAGE: invalided session.
+
+methods in Add Address function:
+
+this method to check realtyNumber is unique or there's another realty number with same value, return false if there's realty number with same value   
+   public static Boolean checkRealtyNumber(Realty realty) throws Exception {
+        Connection c = PostgreSql.getConnection();
+        String sql = "select realtynumber from realty where realtynumber=?";
+        PreparedStatement pstmt = c.prepareStatement(sql);
+        pstmt.setInt(1, realty.getRealtyNumber());
+        ResultSet rs = pstmt.executeQuery();
+        return !rs.next();
+    } 
+this method check if number of realty's user is 5 or less , return false if number of realty's user is bigger than 5
+   public static Boolean checkUserRealtyCount(Realty realty) throws Exception {
+        Connection c = PostgreSql.getConnection();
+        String sql = "select COUNT(*) as count from realty where ownerid=?";
+        PreparedStatement pstmt = c.prepareStatement(sql);
+        pstmt.setInt(1, realty.getOwnerid());
+        ResultSet rs = pstmt.executeQuery();
+        rs.next();
+        return rs.getInt("count") <= 5;
+    }
+this method checks if position Within the cities that we have return false if position out of cities that we have
+ public static Boolean  checkRealtycoor(Marker marker) throws Exception{
+        Connection c = PostgreSql.getConnection();
+        String sql = "select no from citycoor where fence_type_no=3 and ST_Contains(citycoor.coor,ST_SetSRID(ST_POINT(?,?),4326))=true";
+        PreparedStatement pstmt = c.prepareStatement(sql);
+        pstmt.setDouble(1,marker.getLng());
+        pstmt.setDouble(2,marker.getLat());
+        ResultSet rs = pstmt.executeQuery();
+        return rs.next();
+    }
