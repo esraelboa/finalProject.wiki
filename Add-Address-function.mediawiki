@@ -45,13 +45,14 @@ this method check if number of realty's user is 5 or less , return false if numb
     }
 this method checks if position Within the cities that we have return false if position out of cities that we have
  public static Boolean  checkRealtycoor(Marker marker) throws Exception{
-        Connection c = PostgreSql.getConnection();
-        String sql = "select no from citycoor where fence_type_no=3 and ST_Contains(citycoor.coor,ST_SetSRID(ST_POINT(?,?),4326))=true";
+         Connection c = PostgreSql.getConnection();
+        String sql = "select count(no) from citycoor where ST_Contains(citycoor.coor,ST_SetSRID(ST_POINT(?,?),4326))=true";
         PreparedStatement pstmt = c.prepareStatement(sql);
         pstmt.setDouble(1,marker.getLng());
         pstmt.setDouble(2,marker.getLat());
         ResultSet rs = pstmt.executeQuery();
-        return rs.next();
+        rs.next();
+        return rs.getInt("count")==3;
     }
 realty insert query with JDBC, returns realty id witch inserted recently 
     public static int insertRealty(Realty realty) throws Exception {
