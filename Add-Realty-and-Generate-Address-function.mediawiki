@@ -20,28 +20,23 @@ RESPONSE:
     MESSAGE: invalided session.
 
 methods in Add Realty and  Generate  Address function:
+
 Realty Class
  public class Realty {
-
     private int id;
     private int realtyNumber;
     private Marker position;
     private int ownerid;
     private String address;
-    private String description;
-}
+    private String description;}
 
 Marker Class
-public class Marker {
-
+ public class Marker {
     private double lng;//x
     private double lat;//y
-
     public Marker() {
     }
-
     public Marker(double lng, double lat) {
-
         this.lng = lng;
         this.lat = lat;
     }
@@ -68,8 +63,9 @@ this method check if number of realty's user is 5 or less , return false if numb
         rs.next();
         return rs.getInt("count") <= 5;
     }
-this is the main mathod of insert realty and generate address function , it's checks the position of realty and generate address and insert realty with his own address
-public static int insertRealty(Realty realty) throws Exception {
+this is the main mathod of insert realty and generate address function , checks if the position of realty in the right coordinate then it generate address and insert realty with his own address
+ 
+ public static int insertRealty(Realty realty) throws Exception {
         Connection c=null;
         PreparedStatement pstmt=null;
         PreparedStatement pstmt1=null;
@@ -83,10 +79,9 @@ public static int insertRealty(Realty realty) throws Exception {
             Marker marker = realty.getPosition();
             double lng = marker.getLng();
             double lat = marker.getLat();
-// gets number of points in avaliable location where system allow it (Now in Tripoli )
+            // gets number of points in avaliable location where system allow it (Now in Tripoli )
             String getAddress = "select String_AGG(no::text,'.') as Address ,count(no) from "
-                    + "(select no from citycoor where ST_Contains(citycoor.coor, St_setsrid(St_Point(?,?),4326))  order by fence_type_no ) as subquery ";
-           
+                    + "(select no from citycoor where ST_Contains(citycoor.coor, St_setsrid(St_Point(?,?),4326))  order by fence_type_no ) as subquery ";           
             pstmt1 = c.prepareStatement(getAddress);
             pstmt1.setDouble(1, lng);
             pstmt1.setDouble(2, lat);
@@ -98,10 +93,8 @@ public static int insertRealty(Realty realty) throws Exception {
             System.out.println(count);
             rs.close();
             //check if loction avaliable 
-            if ((address != null && count== 3) && checkRealtyNumber(realty) && checkUserRealtyCount(realty)) {
-                
-                //update counter
-                
+            if ((address != null && count== 3) && checkRealtyNumber(realty) && checkUserRealtyCount(realty)) {                
+                //update counter                
                 c.setAutoCommit(false);
                 String updateCounter = "update citycoor \n"
                         + "set counter=counter+1\n"
@@ -109,10 +102,8 @@ public static int insertRealty(Realty realty) throws Exception {
                 pstmt2 = c.prepareStatement(updateCounter);
                 pstmt2.setDouble(1, lng);
                 pstmt2.setDouble(2, lat);
-                pstmt2.executeUpdate();
-                
+                pstmt2.executeUpdate();               
                //select counter
-
                 String getUpdatedCounter = "select counter from citycoor \n"
                         + "where  ST_Contains(citycoor.coor, St_setsrid(St_Point(?,?),4326)) and fence_type_no=3;";
                 pstmt3 = c.prepareStatement(getUpdatedCounter);
@@ -121,13 +112,10 @@ public static int insertRealty(Realty realty) throws Exception {
                 ResultSet rs2 = pstmt3.executeQuery();
                 rs2.next();
                 int counter = rs2.getInt("counter");
-                rs.close();
-                
+                rs.close();               
                 //marge both point number and counter 
-                realty.setAddress(address + "." + counter);
-                
-                //insert realty
-                
+                realty.setAddress(address + "." + counter);                
+                //insert realty                
                 String insertRealty = "insert into realty(realtynumber,position,ownerid,address,description) \n"
                         + "values(?,st_setsrid(St_Point(?,?),4326),?,?,?);";
                 pstmt4 = c.prepareStatement(insertRealty, Statement.RETURN_GENERATED_KEYS);
