@@ -1,0 +1,36 @@
+
+REQUEST :
+ Request type:POST
+ request URL: http://localhost:8080/finalProject/SearchServlet
+Parameters:
+ address(String)
+RESPONSE:
+ type : Json 
+ in success :
+    KEY:1
+    MESSAGE: Address is Available 
+    Lng:lng value
+    Lat:lat value
+    Descrption:Descrption
+ in fail:
+    KEY:0
+    MESSAGE: error ,not exites address .
+
+searchForAddress takes address from user and returns realty object with position and description of the realty address  
+ public static Realty searchForAddress(String address) throws Exception {
+        Realty realty = null;
+        Marker marker = new Marker();
+        Connection c = PostgreSql.getConnection();
+        String sql = "select st_X(position) as lng , st_Y(position) as lat , description \n"
+                + "from realty where address =?";
+        PreparedStatement pstmt = c.prepareStatement(sql);
+        pstmt.setString(1, address);
+        ResultSet rs = pstmt.executeQuery();
+        while (rs.next()) {
+            marker.setLng(rs.getDouble("lng"));
+            marker.setLat(rs.getDouble("lat"));
+            realty.setPosition(marker);
+            realty.setDescription(rs.getString("description"));
+        }
+        return realty;
+    }
