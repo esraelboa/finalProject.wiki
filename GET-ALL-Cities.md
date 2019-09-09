@@ -10,5 +10,4 @@ Parameters:
 RESPONSE:
 
  type : Json 
- in success :
     all cities in data base in json object
