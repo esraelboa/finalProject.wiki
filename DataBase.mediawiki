@@ -15,21 +15,13 @@ CREATE DATABASE AND ADD EXTENSION
     ,lastname character varying(25) 
     ,phonenumber character varying(10) UNIQUE
     );
-   CREATE TABLE address(
-   id SERIAL NOT NULL PRIMARY KEY
-   ,address  varchar  NOT NULL
-   ,description varchar  NULL
-   );
   CREATE TABLE realty(
    id SERIAL NOT NULL PRIMARY KEY
   ,realtynumber int NOT NULL UNIQUE 
   ,position geometry(Point,4326) NOT NULL
   ,ownerid int NOT NULL REFERENCES user(id)
-  ,residentemail character varying(50)  NULL
-  );
-  CREATE TABLE realtyaddress(
-   realtyid int NOT NULL REFERENCES realty(id)
-  ,addressId  int NOT NULL REFERENCES address(id)
+  ,address  varchar  NOT NULL
+  ,description varchar  NULL
   );
   CREATE TABLE category(
    catid SERIAL NOT NULL PRIMARY KEY
@@ -49,7 +41,30 @@ INSERT QUERY FOR CATEGORY TABLE
                                 ,('اكسسوارات')
                                 ,('معدات رياضية');
 
-IMPORT geo-fences.csv FILE :
+IMPORT geo-fences.csv FILE 
 
- 1: CREATE TABLE GEO-FENCES
- 2: IMPORT DATA INTO IT 
+1: CREATE TABLE GEO-FENCES
+ CREATE TABLE test(
+  fence_type_no text
+ ,no  text
+ ,a_name text
+ ,coor text
+ ,user_no text
+ );
+
+2: IMPORT DATA INTO citycoor
+ \copy test (fence_type_no,no,a_name,coor,user_no) FROM '/home/esra/geo-fences.csv' (FORMAT csv, HEADER,DELIMITER ',');
+3:AFTER DOING SOME EDITING IN DATA IN TEST TABLE CREATE RIGHT TABLE AND INSERT IT IN RIGHT TABLE 
+ CREATE TABLE citycoor (
+  id SERIAL NOT NULL primary key
+ ,fence_type_no int not null
+ ,no int not null
+ ,a_name varchar not null
+ ,coor geometry(polygon,'4326') not null
+ ,counter int not null DEFAULT 0
+ );
+CREATE INDEX 
+ create index gis_index on citycoor(coor);
+
+INSERT DATA FROM TEST TABLE TO CITYCOOR TABLE
+ insert into citycoor(fence_type_no,no,a_name,coor) SELECT cast(fence_type_no as int),cast(no as int),cast(a_name as  varchar),ST_GeomFromText(concat('POLYGON(',coor,')'),'4326') from test;
