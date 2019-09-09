@@ -38,25 +38,3 @@ RESPONSE:
     MESSAGE: error try again .
     KEY:errorCode
     MESSAGE: ERROR . Get massage.
-
-* Add address :
-REQUEST :
- Request type:POST
- request URL: http://localhost:8080/finalProject/AddAddressServlet
-Parameters:
- lat (double) y 
- lng (double) x 
- realtyNumber(integer):unique 
- ownerId (integer): from  User Object in session
- residentemail(String):if not exits it will be null
- description(String)   
-RESPONSE:
- type : Json 
- in success :
-    KEY:1
-    MESSAGE: success.
- in fail:
-    KEY:0
-    MESSAGE: error try again .
-    KEY:-1
-    MESSAGE: invalided session.
