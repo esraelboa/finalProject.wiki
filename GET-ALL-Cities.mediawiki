@@ -1,6 +1,6 @@
 REQUEST :
 
- request type:POST
+ request type:GET
  request URL: http://localhost:8080/finalProject/getAllCityServlet
 
 Parameters:
