@@ -1,0 +1,19 @@
+REQUEST :
+
+ request type:GET
+ request URL: http://localhost:8080/finalProject/DisplayRealtyinfo
+
+Parameters:
+
+realtyid(integer)
+
+RESPONSE:
+
+ type : JsonObject 
+  realtyobj={
+    "realtyid":
+   ,"realtynumber":
+   ,"address":""
+   ,"lng":
+   ,lat:
+   ,"description":""}
