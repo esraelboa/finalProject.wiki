@@ -12,7 +12,8 @@ RESPONSE:
  type : Json 
  in success :
     KEY:1
-    MESSAGE: Realty inserted successfully and address generated , resentRealtyID  .
+    MESSAGE: Realty inserted successfully.
+    id:realtyid
  in fail:
     KEY:0
     MESSAGE: error try again .
