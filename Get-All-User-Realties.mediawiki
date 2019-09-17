@@ -1,0 +1,13 @@
+REQUEST :
+
+ request type:GET
+ request URL: http://localhost:8080/finalProject/getAllUserRealtiesServlet
+
+Parameters:
+
+ userid (integer) from user object in session
+
+RESPONSE:
+
+ Response type : Json   
+   {Reslties:[{RealtyObject1},{RealtyObject2},.. ]}
