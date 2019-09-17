@@ -10,4 +10,4 @@ Parameters:
 RESPONSE:
 
  Response type : Json   
-   {Reslties:[{RealtyObject1},{RealtyObject2},.. ]}
+   {Realties:[{RealtyObject1},{RealtyObject2},.. ]}
