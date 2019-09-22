@@ -9,5 +9,6 @@ Parameters:
 
 RESPONSE:
 
- Response type : Json   
-   {Realties:[{RealtyObject1},{RealtyObject2},.. ]}
+ in success : 
+  type : Json   
+  all user  realty  in data base in json object
