@@ -10,5 +10,11 @@ Parameters:
 RESPONSE:
 
  in success : 
-  type : Json   
-  all user  realty  in data base in json object
+    type : Json   
+    all user  realty  in data base in json object
+
+ in fail:
+    KEY:0
+    MESSAGE: You have no realty .
+    KEY:-1
+    MESSAGE: invalided session.
