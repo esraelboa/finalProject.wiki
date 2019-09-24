@@ -1,0 +1,23 @@
+REQUEST :
+ Request type:POST
+ request URL: http://localhost:8080/finalProject/InsertResidentServlet
+Parameters:
+ ownerId (integer): from  User Object in session
+ email(String)
+ realtyid(integer)
+ address(String)   
+RESPONSE:
+ type : Json 
+ in success :
+    KEY:1
+    MESSAGE: Realty inserted successfully.
+    inserted Resident ID: inserted resident id (integer).
+ in fail:
+    KEY:0
+    MESSAGE:uncorrect email.
+    or
+    KEY:0
+    MESSAGE:resident email not found
+    or
+    KEY:-1
+    MESSAGE: invalided session.
