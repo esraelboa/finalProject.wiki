@@ -22,6 +22,14 @@ CREATE DATABASE AND ADD EXTENSION
   ,ownerid int NOT NULL REFERENCES user(id)
   ,address  varchar  NOT NULL
   ,description varchar  NULL
+   );
+  CREATE TABLE resident(
+  id SERIAL NOT NULL PRIMARY KEY
+ ,ownerid int NOT NULL REFERENCES userr(id)
+ ,realtyid int NOT NULL REFERENCES realty(id)
+ ,residentid int NOT NULL REFERENCES userr(id)
+ ,address  varchar  NOT NULL
+ ,description varchar  NULL 
   );
   CREATE TABLE category(
    catid SERIAL NOT NULL PRIMARY KEY
