@@ -1,7 +1,7 @@
 REQUEST :
 
  request type:GET
- request URL: http://localhost:8080/finalProject/getAllUserRealtiesServlet
+ request URL: http://localhost:8080/finalProject/getAllUserRealtyServlet
 
 Parameters:
 
