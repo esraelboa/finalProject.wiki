@@ -35,7 +35,18 @@ CREATE DATABASE AND ADD EXTENSION
    catid SERIAL NOT NULL PRIMARY KEY
   ,name varchar NOT NULL
    );
-
+create table commercialRealties(
+ id SERIAL NOT NULL PRIMARY KEY
+,realtyName character varying(30) NOT NULL
+,licenseNumber int UNIQUE NOT NULL
+,description character varying NULL
+,realtyId int NOT NULL REFERENCES realty(id)
+,address  character varying  NOT NULL
+);
+create table realty_Category(
+commercialRealtiesId int NOT NULL REFERENCES commercialRealties(id)
+,categoryId int NOT NULL REFERENCES category(catid)
+);
 INSERT QUERY FOR CATEGORY TABLE 
 
  INSERT INTO CATEGORY(NAME) VALUES 
