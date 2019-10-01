@@ -55,6 +55,8 @@ create table realty_Category(
 commercialRealtiesId int NOT NULL REFERENCES commercialRealties(id)
 ,categoryId int NOT NULL REFERENCES category(catid)
 );
+
+
 INSERT QUERY FOR CATEGORY TABLE 
 
  INSERT INTO CATEGORY(NAME) VALUES 
