@@ -1,1 +1,21 @@
-,
+REQUEST :
+
+ request type:GET
+ request URL: http://localhost:8080/finalProject/getResidentInfoServlet
+
+Parameters:
+
+ residentid (integer) from user object in session
+
+RESPONSE:
+
+ in success : 
+    type : Json   
+    resident id, address and description in json
+    {"address":"","description":"","id":id,"key":1}
+
+ in fail:
+    KEY:0
+    MESSAGE: error try again.
+    KEY:-1
+    MESSAGE: invalided session.
