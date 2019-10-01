@@ -43,6 +43,14 @@ create table commercialRealties(
 ,realtyId int NOT NULL REFERENCES realty(id)
 ,address  character varying  NOT NULL
 );
+CREATE TABLE resident(
+id SERIAL NOT NULL PRIMARY KEY
+,ownerid int NOT NULL REFERENCES userr(id)
+,realtyid int NOT NULL REFERENCES realty(id)
+,residentid int NOT NULL REFERENCES userr(id) UNIQUE
+,address  varchar  NOT NULL
+,description varchar  NULL 
+);
 create table realty_Category(
 commercialRealtiesId int NOT NULL REFERENCES commercialRealties(id)
 ,categoryId int NOT NULL REFERENCES category(catid)
