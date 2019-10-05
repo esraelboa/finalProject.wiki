@@ -24,13 +24,13 @@ CREATE DATABASE AND ADD EXTENSION
   ,description varchar  NULL
    );
   CREATE TABLE resident(
-  id SERIAL NOT NULL PRIMARY KEY
- ,ownerid int NOT NULL REFERENCES userr(id)
- ,realtyid int NOT NULL REFERENCES realty(id)
- ,residentid int NOT NULL REFERENCES userr(id)
- ,address  varchar  NOT NULL
- ,description varchar  NULL 
-  );
+id SERIAL NOT NULL PRIMARY KEY
+,ownerid int NOT NULL REFERENCES userr(id)
+,realtyid int NOT NULL REFERENCES realty(id)
+,residentid int NOT NULL REFERENCES userr(id) UNIQUE 
+,address  varchar  NOT NULL UNIQUE
+,description varchar  NULL 
+);
   CREATE TABLE category(
    catid SERIAL NOT NULL PRIMARY KEY
   ,name varchar NOT NULL
