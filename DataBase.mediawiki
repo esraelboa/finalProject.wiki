@@ -47,8 +47,8 @@ CREATE TABLE resident(
 id SERIAL NOT NULL PRIMARY KEY
 ,ownerid int NOT NULL REFERENCES userr(id)
 ,realtyid int NOT NULL REFERENCES realty(id)
-,residentid int NOT NULL REFERENCES userr(id) UNIQUE
-,address  varchar  NOT NULL
+,residentid int NOT NULL REFERENCES userr(id) 
+,address  varchar  NOT NULL UNIQUE
 ,description varchar  NULL 
 );
 create table realty_Category(
