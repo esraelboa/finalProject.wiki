@@ -35,14 +35,14 @@ CREATE DATABASE AND ADD EXTENSION
    catid SERIAL NOT NULL PRIMARY KEY
   ,name varchar NOT NULL
    );
-  CREATE TABLE resident(
+  CREATE TABLE commercialrealties(
    id SERIAL NOT NULL PRIMARY KEY
-   ,ownerid int NOT NULL REFERENCES userr(id)
-   ,realtyid int NOT NULL REFERENCES realty(id)
-   ,residentid int NOT NULL REFERENCES userr(id) 
-   ,address  varchar  NOT NULL UNIQUE
-   ,description varchar  NULL 
-   );
+   ,realtyname character varying(70) NOT NULL
+   ,licensenumber integer NOT NULL UNIQUE
+   ,description character varying
+   ,realtyid int NOT NULL  REFERENCES realty(id)
+   ,residentId int  NOt NULL REFERENCES resident(id)
+  )
   CREATE TABLE realty_Category(
    commercialRealtiesId int NOT NULL REFERENCES commercialRealties(id)
    ,categoryId int NOT NULL REFERENCES category(catid)
