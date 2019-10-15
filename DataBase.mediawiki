@@ -40,14 +40,10 @@ CREATE DATABASE AND ADD EXTENSION
    ,realtyname character varying(70) NOT NULL
    ,licensenumber integer NOT NULL UNIQUE
    ,description character varying
+   ,categoryId int NOT NULL REFERENCES category(catid)
    ,residentId int  NOt NULL REFERENCES resident(id)
   )
-  CREATE TABLE realty_Category(
-   commercialRealtiesId int NOT NULL REFERENCES commercialRealties(id)
-   ,categoryId int NOT NULL REFERENCES category(catid)
-   );
-
-
+ 
 INSERT QUERY FOR CATEGORY TABLE 
 
  INSERT INTO CATEGORY(NAME) VALUES 
